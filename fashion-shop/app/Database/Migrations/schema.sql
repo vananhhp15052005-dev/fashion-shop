@@ -1,0 +1,10 @@
+SET NAMES utf8mb4;
+
+CREATE TABLE categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    parentId INT DEFAULT NULL,
+    name VARCHAR(200) NOT NULL,
+    Description TEXT,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+

@@ -13,12 +13,14 @@ services:
     image: mysql:8.0
     environment:
       TZ: Asia/Ho_Chi_Minh
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: fashion_shop
-      MYSQL_USER: user
-      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./Database/Migrations/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./Database/Seeds/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
 
 volumes:
   mysql_data:
