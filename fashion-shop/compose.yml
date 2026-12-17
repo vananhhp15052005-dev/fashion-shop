@@ -19,8 +19,7 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./Database/Migrations/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
-      - ./Database/Seeds/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./app/Database/Migrations/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
 
 volumes:
   mysql_data:
