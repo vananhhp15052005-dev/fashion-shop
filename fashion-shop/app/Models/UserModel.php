@@ -17,7 +17,7 @@ class UserModel extends AppModel
 
     // Cột address kiểu JSON: tự chuyển mảng PHP <-> chuỗi JSON (CI >= 4.4)
     protected array $casts = [
-        'address' => 'json-array',
+        'address' => '?json-array',
     ];
 
     protected $validationRules = [
