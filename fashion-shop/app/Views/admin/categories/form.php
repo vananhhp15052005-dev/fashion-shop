@@ -28,7 +28,7 @@ $title  = $isEdit ? 'Sửa danh mục' : 'Thêm danh mục';
     </ol>
 </nav>
 
-<div class="">
+<div class="vstack gap-3">
     <h1 class='fs-4 fw-bold'><?= esc($title) ?></h1>
     <div class="">
         <div class="card shadow-sm">

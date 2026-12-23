@@ -11,6 +11,7 @@ class ProductVariantModel extends AppModel
     protected $updatedField  = '';
 
     protected $validationRules = [
+        'id'        => 'permit_empty|is_natural_no_zero',
         'productId' => 'required|is_not_unique[products.id]',
         'sizeId'    => 'required|is_not_unique[sizes.id]',
         'colorId'   => 'required|is_not_unique[colors.id]',

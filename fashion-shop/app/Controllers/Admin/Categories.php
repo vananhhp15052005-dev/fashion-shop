@@ -99,7 +99,7 @@ class Categories extends BaseController
 
         return [
             'name'        => trim((string) $this->request->getPost('name')),
-            'description' => $description !== '' ? $description : null,   // trước đây là 'Description'
+            'description' => $description !== '' ? $description : null,
             'parentId'    => ($parentId === null || $parentId === '') ? null : (int) $parentId,
         ];
     }

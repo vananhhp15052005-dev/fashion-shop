@@ -18,4 +18,35 @@ $routes->group('admin', ['filter' => 'auth:admin'], static function ($routes) {
     $routes->get('categories/edit/(:num)', 'Admin\Categories::edit/$1');
     $routes->post('categories/update/(:num)', 'Admin\Categories::update/$1');
     $routes->post('categories/delete/(:num)', 'Admin\Categories::delete/$1');
+
+    // size route
+    $routes->get('sizes', 'Admin\Sizes::index');
+    $routes->get('sizes/create', 'Admin\Sizes::create');
+    $routes->post('sizes/store', 'Admin\Sizes::store');
+    $routes->get('sizes/edit/(:num)', 'Admin\Sizes::edit/$1');
+    $routes->post('sizes/update/(:num)', 'Admin\Sizes::update/$1');
+    $routes->post('sizes/delete/(:num)', 'Admin\Sizes::delete/$1');
+
+    // colors
+    $routes->get('colors', 'Admin\Colors::index');
+    $routes->get('colors/create', 'Admin\Colors::create');
+    $routes->post('colors/store', 'Admin\Colors::store');
+    $routes->get('colors/edit/(:num)', 'Admin\Colors::edit/$1');
+    $routes->post('colors/update/(:num)', 'Admin\Colors::update/$1');
+    $routes->post('colors/delete/(:num)', 'Admin\Colors::delete/$1');
+
+    // product route
+    $routes->get('products', 'Admin\Products::index');
+    $routes->get('products/new', 'Admin\Products::new');
+    $routes->post('products', 'Admin\Products::create');
+    $routes->get('products/(:num)/edit', 'Admin\Products::edit/$1');
+    $routes->post('products/(:num)', 'Admin\Products::update/$1');
+    $routes->post('products/(:num)/status', 'Admin\Products::toggle/$1');
+
+    $routes->post('products/(:num)/variants/generate', 'Admin\ProductVariants::generate/$1');
+    $routes->post('products/(:num)/variants', 'Admin\ProductVariants::update/$1');
+
+    $routes->post('products/(:num)/images', 'Admin\ProductImages::upload/$1');
+    $routes->post('products/(:num)/images/(:num)/primary', 'Admin\ProductImages::primary/$1/$2');
+    $routes->post('products/(:num)/images/(:num)/delete', 'Admin\ProductImages::delete/$1/$2');
 });
