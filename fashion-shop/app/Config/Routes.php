@@ -71,4 +71,9 @@ $routes->group('admin', ['filter' => 'auth:admin'], static function ($routes) {
     // inventory route
     $routes->get('inventory', 'Admin\Inventory::index');
     $routes->post('inventory/adjust/(:num)', 'Admin\Inventory::adjust/$1');
+
+    // order route
+    $routes->get('orders', 'Admin\Orders::index');
+    $routes->get('orders/(:num)', 'Admin\Orders::show/$1');
+    $routes->post('orders/status/(:num)', 'Admin\Orders::status/$1');
 });
