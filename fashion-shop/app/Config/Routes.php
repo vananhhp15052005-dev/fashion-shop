@@ -76,4 +76,12 @@ $routes->group('admin', ['filter' => 'auth:admin'], static function ($routes) {
     $routes->get('orders', 'Admin\Orders::index');
     $routes->get('orders/(:num)', 'Admin\Orders::show/$1');
     $routes->post('orders/status/(:num)', 'Admin\Orders::status/$1');
+
+    // voucher route
+    $routes->get('vouchers', 'Admin\Vouchers::index');
+    $routes->get('vouchers/create', 'Admin\Vouchers::create');
+    $routes->post('vouchers/store', 'Admin\Vouchers::store');
+    $routes->get('vouchers/edit/(:num)', 'Admin\Vouchers::edit/$1');
+    $routes->post('vouchers/update/(:num)', 'Admin\Vouchers::update/$1');
+    $routes->post('vouchers/delete/(:num)', 'Admin\Vouchers::delete/$1');
 });
