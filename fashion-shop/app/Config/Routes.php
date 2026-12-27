@@ -49,4 +49,26 @@ $routes->group('admin', ['filter' => 'auth:admin'], static function ($routes) {
     $routes->post('products/(:num)/images', 'Admin\ProductImages::upload/$1');
     $routes->post('products/(:num)/images/(:num)/primary', 'Admin\ProductImages::primary/$1/$2');
     $routes->post('products/(:num)/images/(:num)/delete', 'Admin\ProductImages::delete/$1/$2');
+
+    // supplier route
+    $routes->get('suppliers', 'Admin\Suppliers::index');
+    $routes->get('suppliers/create', 'Admin\Suppliers::create');
+    $routes->post('suppliers/store', 'Admin\Suppliers::store');
+    $routes->get('suppliers/edit/(:num)', 'Admin\Suppliers::edit/$1');
+    $routes->post('suppliers/update/(:num)', 'Admin\Suppliers::update/$1');
+    $routes->post('suppliers/delete/(:num)', 'Admin\Suppliers::delete/$1');
+
+    // import route
+    $routes->get('imports', 'Admin\Imports::index');
+    $routes->get('imports/create', 'Admin\Imports::create');
+    $routes->post('imports/store', 'Admin\Imports::store');
+    $routes->get('imports/(:num)', 'Admin\Imports::show/$1');
+    $routes->get('imports/edit/(:num)', 'Admin\Imports::edit/$1');
+    $routes->post('imports/update/(:num)', 'Admin\Imports::update/$1');
+    $routes->post('imports/status/(:num)', 'Admin\Imports::status/$1');
+    $routes->post('imports/delete/(:num)', 'Admin\Imports::delete/$1');
+
+    // inventory route
+    $routes->get('inventory', 'Admin\Inventory::index');
+    $routes->post('inventory/adjust/(:num)', 'Admin\Inventory::adjust/$1');
 });

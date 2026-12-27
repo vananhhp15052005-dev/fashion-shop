@@ -59,7 +59,7 @@
                 <label class="form-label" for="image">Ảnh đại diện (≤ 2MB)</label>
                 <img id="coverPreview" class="pf-cover mb-2 <?= $product ? '' : 'd-none' ?>" alt="Ảnh đại diện"
                      <?php if ($product): ?>src="<?= esc(ProductImageStorage::src($product['image']), 'attr') ?>"<?php endif ?>>
-                <input class="form-control" id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" <?= $product ? '' : 'required' ?>>
+                <input class="form-control" id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/avif" <?= $product ? '' : 'required' ?>>
             </div>
         </div>
     </div>

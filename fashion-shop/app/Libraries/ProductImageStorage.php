@@ -14,9 +14,9 @@ class ProductImageStorage
         if ($file === null || ! $file->isValid()) {
             return 'Vui lòng chọn ảnh hợp lệ.';
         }
-        if (! in_array($file->getMimeType(), ['image/jpeg', 'image/png', 'image/webp'], true)
+        if (! in_array($file->getMimeType(), ['image/jpeg', 'image/png', 'image/webp', 'image/avif'], true)
             || @getimagesize($file->getTempName()) === false) {
-            return $file->getClientName() . ': chỉ nhận JPG, PNG hoặc WEBP.';
+            return $file->getClientName() . ': định dạng thật là ' . $file->getMimeType() . ', chỉ nhận JPG, PNG, WEBP, AVIF.';
         }
         if ($file->getSize() > 2 * 1024 * 1024) {
             return $file->getClientName() . ': ảnh tối đa 2MB.';
